@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <style>
+        img{
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body class="bg-secondary-subtle">
+
+<div class=" card rounded-0 border-0 shadow-lg">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <div class="h1"> SuperM</div>
+        <div class="d-flex fs-4">
+            <div class="mx-3">
+                <a class="text-success text-decoration-none" href="/"> Home </a>
+            </div>
+            <div class="mx-3">
+                <a class="text-success text-decoration-none" href="/about"> About </a>
+            </div>
+            <div class="mx-3">
+                <a class="text-success text-decoration-none" href="/product"> Product </a>
+            </div>
+            <div class="mx-3">
+                <a class="btn btn-danger fs-5" href="/cart"> Cart (0) </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="m-5">
+    <div class="h2"> Products</div>
+    <div class="h5"> Take a look at our products </div>
+
+    <div class="row mt-5">
+        {{ range .Products}}
+            <div class="col-4 mb-3">
+                <div class="card p-3 border-0 shadow">
+                <div class="d-flex justify-content-between">
+                    <img width="100" src="{{.Image}}" alt="">
+                    <div class="w-100 mx-3">
+                        <div class="h3">
+                            {{ .Name }}
+                        </div>
+                        <div class="h5">
+                            {{ .Description }}
+                        </div>
+                        <div>
+
+                        </div>
+                    </div>
+                    <div class="w-50 align-content-between d-grid justify-content-end">
+                        <div class="badge w-50 bg-danger ms-auto d-none"> X </div>
+                        <div></div>
+                        <a href="/cart/create/{{.ID}}" class="btn btn-success mt-auto h5">
+                            {{ .Price }} so'm
+                        </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        {{end}}
+    </div>
+
+</div>
+
+
+</body>
+</html>

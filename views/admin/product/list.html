@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<div class="head df-jcb shadow">
+    <div class="fs-1">
+        <a class="text-dark" href="/"> SuperM </a>
+        <span class="fs-4"> (admin) </span>
+    </div>
+    <div class="df-jcb">
+        <div class="mx-4 fs-2"><a class="active" href="/app"> Statistika </a></div>
+        <div class="mx-4 fs-2"><a href="/app/product/list"> Product </a> </div>
+        <div class="mx-4 fs-2"><a class="cart" href="/app/order"> Order (0) </a></div>
+        <div class="mx-4 fs-2"><a href="/app/logout"> Exit ‍➡️ </a> </div>
+    </div>
+</div>
+
+<div class="card m-3 border-0 shadow">
+    <div class="card-header">
+        <div class="d-flex justify-content-between">
+            <div class="fs-4">Product list</div>
+            <div> <a class="btn btn-primary btn-sm"
+                     href="/app/product/create"> Add new </a> </div>
+        </div>
+    </div>
+    <div class="card-body px-5">
+        <table class="table table-striped fs-5">
+            <thead>
+            <tr>
+
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th style="max-width: 50px !important;">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            {{ range .Products }}
+            <tr>
+
+                <td>{{ .Name }}</td>
+                <td>{{ .Price }}</td>
+                <td>{{ .Quantity }} {{ .Unit}}</td>
+                <td style="max-width: 50px !important;">
+
+                    <a class="btn mx-2 btn-sm btn-primary"
+                       href="/app/product/show/{{.ID}}"> View </a>
+
+                    <a class="btn mx-2 btn-sm btn-info"
+                       href="/app/product/update/{{.ID}}"> Edit </a>
+
+                    <a class="btn mx-2 btn-sm btn-danger"
+                       href="/app/product/{{.ID}}"> Delete </a>
+                </td>
+            </tr>
+            {{end}}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+</body>
+</html>

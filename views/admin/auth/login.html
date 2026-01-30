@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+    <link rel="stylesheet" href="/static/css/site.css">
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+</head>
+<body class="d-flex vh-100">
+
+<div class="m-auto w-25">
+    <form action="/login" method="post">
+        <div class="card  p-3 border-0 shadow fs-1">
+            <div class="fw-bold text-center">  {{ .AppName }}  </div>
+            <div class="fs-4 mb-2">
+                <div class="mb-4"> Login</div>
+                <div>
+                    <input name="Role" class="form-control"
+                           placeholder="Login yozing..." type="text">
+                    {{ if .ErrRole }}
+                        <span class="text-danger fs-6"> {{ .ErrRole }} </span>
+                    {{ end }}
+                </div>
+            </div>
+            <div class="fs-4 mb-4">
+                <div class="mb-2"> Parol</div>
+                <div>
+                    <input name="Password" class="form-control"
+                           placeholder="Parol yozing..." type="password">
+                    {{ if .ErrPass }}
+                        <span class="text-danger fs-6"> {{ .ErrPass }} </span>
+                    {{ end }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary"> Kirish </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

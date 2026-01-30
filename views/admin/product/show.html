@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<div class="head df-jcb shadow">
+    <div class="fs-1">
+        <a class="text-dark" href="/"> SuperM </a>
+        <span class="fs-4"> (admin) </span>
+    </div>
+    <div class="df-jcb">
+        <div class="mx-4 fs-2"><a class="active" href="/app"> Statistika </a></div>
+        <div class="mx-4 fs-2"><a href="/app/product/list"> Product </a> </div>
+        <div class="mx-4 fs-2"><a class="cart" href="/app/order"> Order (0) </a></div>
+        <div class="mx-4 fs-2"><a href="/app/logout"> Exit ‍➡️ </a> </div>
+    </div>
+</div>
+
+
+<!-- CONTENT -->
+<div class="container mt-4">
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">📦 Product details</h5>
+            <a href="/app/product/list" class="btn btn-outline-secondary btn-sm">
+                ← Back
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th class="text-muted w-25">ID</th>
+                            <td>{{.Product.ID}}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Name</th>
+                            <td>{{.Product.Name}}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Price</th>
+                            <td>{{.Product.Price}}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Quantity</th>
+                            <td>{{.Product.Quantity}}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Unit</th>
+                            <td>{{.Product.Unit}}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Description</th>
+                            <td>{{.Product.Description}}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="border rounded p-3 bg-white">
+                        <img
+                                src="{{.Product.Image}}"
+                                alt="Product image"
+                                class="img-fluid rounded"
+                                style="max-height: 200px"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a class="px-5  btn m-2 btn-sm btn-primary" href="/app/product/update/{{.Product.ID}}"> Edit </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
